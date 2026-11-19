@@ -21,7 +21,7 @@
 
 - id: faur
   name: Faur
-  version: v0.34.0
+  version: v0.42.0
   kind: Pi package
   logo: logo-faur.html
   term: term-faur.html
@@ -33,7 +33,11 @@
     - Reads your repo and the pages you give it before asking design questions
     - A design conversation, not a form, and nothing is written until you confirm
     - Models, skills, MCP servers and CLI approvals chosen per agent
-    - Generated projects run on plain Pi, never pin Faur, and a minimal agent pins nothing
+    - Ordinary projects run on plain Pi without pinning Faur; a minimal agent pins nothing
+    - Optional bundled MCP host exposes your native agent to other clients
+    - Project-local agents maintained from the parent project without loading their runtime
+    - Repeatable tasks and document formats authored as project-owned skills
+    - Native Linux systemd timers for local skills, with timeout and scheduled-run exclusion
     - Revisions and hand edits reviewed with a diff you approve; roll back with git
-  install: pi install git:github.com/mihaiiova/faur@v0.34.0
+  install: pi install git:github.com/mihaiiova/faur@v0.42.0
   repo: https://github.com/mihaiiova/faur

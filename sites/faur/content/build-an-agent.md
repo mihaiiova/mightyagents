@@ -13,6 +13,11 @@ From your Pi with Faur installed:
 /faur an agent to market my app. The repo is ~/code/my-app and the site is https://my-app.example
 ```
 
+New independent agents default to `.agents/<name>/` under your main project;
+you can choose another location. To revise the current agent, ask for an
+Add/Change rather than a new independent agent. See [project-local
+maintenance](/run-and-maintain/#manage-project-local-agents).
+
 ## Research before questions
 
 Faur first makes a short research pass. It reads relevant documentation in a
@@ -54,15 +59,32 @@ project's own `.agents/skills/` (never globally) and recorded in
 A skill can also be written inline, come from a pinned package, or be vendored
 from a folder you point at.
 
-## Documents in formats you agree on
+## Tasks and document formats become skills
 
-For each document an agent writes, Faur proposes a structure (purpose,
-sections in order, a word limit, a few rules) and you change it before it is
-recorded. The agreed format goes into that agent's instructions, so every run
-produces the same shape. A document can be delivered anywhere an MCP tool
-reaches: Google Drive, Notion, Slack.
+When the conversation reveals a repeatable task, report or handoff, Faur
+drafts a skill for the agent: when to use it, steps, output paths and format,
+and rules. You review it with the design; approval writes
+`.pi/skills/<name>/SKILL.md`. `system.yaml` records the name and description,
+not a separate document or workflow schema.
 
-## MCP, through Pi
+That skill file is yours. Faur does not regenerate it; revisions are another
+previewed proposal. Format and delivery instructions are **advisory**, not
+enforced output guarantees. External delivery needs suitable tools,
+credentials and authorization.
+
+## Tool defaults
+
+The generator adds `read`, `ls`, `find` and `grep` to every non-empty tool
+list and previews the additions. Omitting `tools` requests this browsing
+baseline; `tools: []` stays empty. `codemode` is never added implicitly:
+list it explicitly, since it can reach other exposed tools, including
+inherited global MCP servers.
+
+Specialist allowlists are enforced by pi-subagents. The lead's built-in tool
+selection does not disable independently registered extension tools or
+configure MCP exposure. None of these lists is an OS sandbox.
+
+## MCP servers the agent uses
 
 Generated systems use Pi's built-in MCP. Declare each server under
 `integrations.mcp` and choose per agent which tools it gets: `mcp:<server>` or
@@ -72,10 +94,28 @@ Generated systems use Pi's built-in MCP. Declare each server under
 - `excludeTools` hides tools from everyone (enforced by Pi's MCP exposure).
 
 Faur does not add per-call approval to MCP tools, so choose tool scopes and
-credentials accordingly. The orchestrator's MCP boundary is advisory, not
-enforced. A user-level extension that replaces Pi's built-in MCP (such as
+credentials accordingly. MCP exposure and tool allowlists are not OS isolation;
+unrestricted tools may reach the same resources by other means. A user-level
+extension that replaces Pi's built-in MCP (such as
 `pi-mcp-adapter`) disables this exposure under plain `pi`; `/faur check`
 reports the conflict.
+
+## Expose the agent through MCP
+
+This is a separate, optional interface for **other clients to call your agent**:
+
+```text
+/faur Create Jared in .agents/jared and expose audit and review as MCP tools.
+```
+
+`mcpServer` declares public operations with JSON Schema inputs. It generates a
+local `.faur-mcp` host, not entries in the internal `.pi/mcp.json`. Each call runs
+the native source agent, including its skills, templates, specialists,
+extensions, commands and upstream MCP, under ordinary native loading and child
+inheritance policies. Native tool grants apply; there is no `mcpServer.tools`.
+
+Review [MCP serving](/mcp-serving/) for setup, source-versus-target paths,
+authentication and trust limits before exposing an agent.
 
 ## Command-line tools, with approvals
 
@@ -95,7 +135,8 @@ integrations:
 Give it to an agent with `cli:create-issue` in its `tools`. The pinned
 [pi-commands](https://github.com/mihaiiova/pi-commands) package runs declared
 commands without a shell, with your own CLI logins. A command that requires
-approval fails when there is no UI, so a background specialist cannot use one.
+approval fails when there is no UI. Faur rejects specialist declarations
+that can reach such commands; the orchestrator can make those calls instead.
 An agent with `bash` or a shell-like command can still reach anything your
 user account can.
 
@@ -104,3 +145,6 @@ user account can.
 The lead's authored prompt and generated "What you can use" section live in
 `.pi/APPEND_SYSTEM.md`, which Pi loads natively. Native project files govern
 execution; `.pi/system.yaml` records the last design agreed with Faur.
+Specialist instructions live in the Markdown body of `.pi/agents/<name>.md`.
+Older generated YAML `systemPrompt` fields were ignored by native pi-subagents;
+regenerate or explicitly reconcile authored prompts to use the corrected format.

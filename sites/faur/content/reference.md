@@ -37,7 +37,13 @@ Plain Pi loads its applicable context files, including parent `AGENTS.md`
 files. Review untrusted instructions before a run.
 
 Every field, validation rule and the file-ownership contract are in
-[`schema.md`](https://github.com/mihaiiova/faur/blob/v0.34.0/skills/faur/schema.md).
+[`schema.md`](https://github.com/mihaiiova/faur/blob/v0.42.0/skills/faur/schema.md).
+
+`integrations.mcp` configures upstream servers the agent uses (`.pi/mcp.json`).
+The separate optional `mcpServer` exposes public JSON Schema operations through
+`.faur-mcp`. It runs the native source agent, not a reduced tool profile;
+`mcpServer.tools` is removed and rejected. See [MCP serving](/mcp-serving/)
+for setup, explicit subscription auth, source/target semantics and limits.
 
 ## Faur CLI
 
@@ -56,6 +62,8 @@ The deterministic tool behind `/faur`, run from a Faur checkout as
 | `search-skills <words…>` | Search skills.sh |
 | `preview-skill <owner/repo@skill>` | Show a skill's files before installing |
 | `import <dir>` | Reconstruct `system.yaml` from an existing Pi project |
+| `schedule <dir> status` | Observe native systemd timers and service results |
+| `setup <dir> [--yes]` | Preview setup steps and approve explicitly |
 
 For example: `node src/faur.mjs generate ./my-agent --dry-run`.
 
@@ -82,5 +90,9 @@ bash test/test.sh
 ```
 
 Opt-in gates: `RUN_FAUR_DELEGATION_TEST=1` (real Pi with a local fake model),
+`RUN_FAUR_SCHEDULE_TEST=1` (Linux user-systemd timers and real Pi with a local
+fake model; creates and cleans up temporary native units),
+`RUN_FAUR_MCP_TEST=1` (external MCP/native execution/auth tests with local fake
+models and credentials; installs independent generated projects),
 `RUN_FAUR_LIVE_TESTS=1` and `RUN_CLEAN_ENV_TEST=1` (real providers; they cost
-tokens).
+tokens). See [Scheduling](/scheduling/) for schedule operations and guarantees.
