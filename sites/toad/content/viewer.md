@@ -1,7 +1,7 @@
 ---
 title: The run viewer
 nav: Run viewer
-group: Using Toad
+group: Using Mighty Tester
 weight: 40
 lead: One local page with every run from every project, so you can see the screenshots and commands behind each verdict.
 ---
@@ -11,7 +11,7 @@ toad ui                 # http://127.0.0.1:8787, or the next free port
 toad ui --port 9000
 ```
 
-The viewer shows the runs of every project Toad is set up in, newest first,
+The viewer shows the runs of every project Mighty Tester is set up in, newest first,
 with a project filter. Each run is listed by its title. Open one to see:
 
 - the goal, and a tally of passed, failed and errored scenarios;

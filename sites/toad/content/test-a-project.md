@@ -1,18 +1,18 @@
 ---
 title: Test a project
-group: Using Toad
+group: Using Mighty Tester
 weight: 30
-lead: You don't write test code. You ask your coding agent, and it writes the handoff for Toad.
+lead: You don't write test code. You ask your coding agent, and it writes the handoff for Mighty Tester.
 ---
 
 ## 1. Ask your agent
 
 In your project, ask your coding agent in plain words. For example:
 
-> Set up Toad in this project, then use it to test the sign-up flow on
+> Set up Mighty Tester in this project, then use it to test the sign-up flow on
 > http://localhost:3000: a new user can register and lands on the dashboard.
 
-> Use Toad to test our CLI: `node dist/cli.js --help` lists every command,
+> Use Mighty Tester to test our CLI: `node dist/cli.js --help` lists every command,
 > and `init` in an empty folder creates `config.json`.
 
 > Test the orders API on http://localhost:8080/api against `openapi.yaml`:
@@ -22,23 +22,23 @@ The agent calls `setup_project` once, writes a handoff (the target, the goal,
 and scenarios with expected outcomes) and calls `run_project_test`. It gets
 back the verdict, each scenario's result, the report and the receipt paths.
 
-To keep the test, ask for a suite: *"Save that as a Toad suite tagged
+To keep the test, ask for a suite: *"Save that as a Mighty Tester suite tagged
 smoke."* The agent writes `.toad/suites/<name>.yaml`, which you commit and
 [run on every deploy](/run-on-every-deploy/).
 
 ### Before you ask
 
 - **Web apps:** start the app first. The browser runs on your machine, so
-  `localhost` works. Use a test or staging environment: Toad clicks, types
+  `localhost` works. Use a test or staging environment: Mighty Tester clicks, types
   and submits forms.
-- **CLIs:** Toad copies the project into a fresh workspace and runs each
+- **CLIs:** Mighty Tester copies the project into a fresh workspace and runs each
   command in a Linux container. It never changes your files. Build the
   program first, or let the scenario build it. Dependencies installed on a Mac
   or Windows machine may not run in Linux (native modules especially); a
   scenario can run `npm ci` itself.
 - **APIs:** start the API first and use test data. Requests run in the same
   sandbox as CLI commands. For containers, a local API must listen on
-  `0.0.0.0`; Toad directs the tester to `host.docker.internal`. Name an
+  `0.0.0.0`; Mighty Tester directs the tester to `host.docker.internal`. Name an
   OpenAPI description to check responses against it.
 
 ### What makes a good test
@@ -82,7 +82,7 @@ example `python:3.12` or `golang:1.23`.
 
 ### Setup commands
 
-`setup` (for `cli` and `api`) lists commands Toad runs once, in the sandbox,
+`setup` (for `cli` and `api`) lists commands Mighty Tester runs once, in the sandbox,
 before any scenario: installing dependencies, or a tool the tests need that
 your project does not declare. Every scenario starts from a copy of the
 result, and each command is recorded under `receipts/setup/`. If one fails,
@@ -111,7 +111,7 @@ TOAD_TEST_EMAIL=tester@example.com
 TOAD_TEST_PASSWORD=a-test-password
 ```
 
-Then tell your agent the names, never the values. Toad passes only the names
+Then tell your agent the names, never the values. Mighty Tester passes only the names
 a handoff asks for to that run: the browser types them into the page, or CLI
 commands and API requests read them as `$NAME`. `.toad/.gitignore` keeps `.env` and `runs/`
 out of git.

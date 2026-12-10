@@ -1,5 +1,5 @@
 baseURL = "https://toad.mightyagents.dev/"
-title = "Toad"
+title = "Mighty Tester"
 locale = "en"
 theme = "mighty"
 themesDir = "../../themes"
@@ -10,8 +10,8 @@ enableRobotsTXT = true
   kind = "docs"
   logo = "logo-toad.html"
   tagline = "a testing agent your coding agent can call"
-  description = "Toad tests the web apps, CLIs and HTTP APIs you build, in a real browser or a sandbox, and returns a verdict with receipts. Docs for installing, connecting and using it."
-  groups = ["Getting started", "Using Toad", "Under the hood", "Reference"]
+  description = "Mighty Tester tests the web apps, CLIs and HTTP APIs you build, in a real browser or a sandbox, and returns a verdict with receipts. Docs for installing, connecting and using it."
+  groups = ["Getting started", "Using Mighty Tester", "Under the hood", "Reference"]
   [params.links]
     home = "https://mightyagents.dev/"
     faur = "https://faur.mightyagents.dev/"
@@ -31,7 +31,7 @@ enableRobotsTXT = true
     class = "hide-sm"
 [[menus.main]]
   name = "GitHub"
-  url = "https://github.com/mihaiiova/toad"
+  url = "https://github.com/mihaiiova/mighty-tester"
   weight = 2
 [[menus.main]]
   name = "Mighty Agents"

@@ -1,13 +1,13 @@
 # The agents listed on mightyagents.dev, in order. Only list what is ready to share.
 - id: toad
-  name: Toad
+  name: Mighty Tester
   version: v0.7.0
   kind: MCP server and CLI
   logo: logo-toad.html
   term: term-toad.html
   summary: >-
     A testing agent for the web apps, command-line programs and HTTP APIs you build.
-    Tell your coding agent what should work. Toad tests it in a real browser
+    Tell your coding agent what should work. Mighty Tester tests it in a real browser
     or a sandboxed container and hands back a verdict with receipts, not an opinion.
   points:
     - Web apps in headless Chromium, with screenshots of every step
@@ -16,8 +16,8 @@
     - Saved suites that toad run reruns in CI on every deploy, with JUnit and a PR summary
     - Works with Claude Code, Codex, Pi, Cursor or any MCP client
     - Its testing agent is a plain Pi project generated with Faur
-  install: npm install -g github:mihaiiova/toad && toad setup
-  repo: https://github.com/mihaiiova/toad
+  install: npm install -g github:mihaiiova/mighty-tester && toad setup
+  repo: https://github.com/mihaiiova/mighty-tester
 
 - id: faur
   name: Faur

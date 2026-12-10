@@ -1,7 +1,7 @@
 ---
 title: Run tests on every deploy
 nav: Run on every deploy
-group: Using Toad
+group: Using Mighty Tester
 weight: 35
 lead: Save a test as a suite once, then run it again with toad run, on your machine or in CI after every deploy. No coding agent needed.
 ---
@@ -11,7 +11,7 @@ lead: Save a test as a suite once, then run it again with toad run, on your mach
 A suite is `.toad/suites/<name>.yaml` in your project: a handoff, plus tags
 and whether it may change data. Commit it; like `toad.yaml`, it holds no
 secrets. The easiest way to get one is to ask your coding agent, after a
-handoff works: *"Save that as a Toad suite tagged smoke."* Setup also creates
+handoff works: *"Save that as a Mighty Tester suite tagged smoke."* Setup also creates
 a commented `suites/example.yaml`.
 
 ```yaml
@@ -53,7 +53,7 @@ toad run --url "$PREVIEW_URL"              # test a preview deploy instead of th
 toad run --junit toad.xml --summary toad.md --json
 ```
 
-Each suite is one Toad run, saved under `.toad/runs/` and shown in the
+Each suite is one Mighty Tester run, saved under `.toad/runs/` and shown in the
 [run viewer](/viewer/) like any other. A scenario that does not pass is run
 once more, in a new run with only those scenarios (`--retries 0` turns this
 off). A scenario that fails and then passes is **flaky**: it does not fail
@@ -64,7 +64,7 @@ the build, but the output, the JUnit file and the summary all say so.
 | `0` | Every scenario passed (flaky ones included) |
 | `1` | A scenario failed |
 | `2` | A run errored, timed out, hit the spending limit or was interrupted, so a result is unknown |
-| `3` | Toad could not start: no model key, invalid suites or options, a write suite without `--allow-writes`, a missing credential |
+| `3` | Mighty Tester could not start: no model key, invalid suites or options, a write suite without `--allow-writes`, a missing credential |
 
 `--junit` writes one test case per scenario, with its attempts, report and
 receipts folder. `--summary` writes markdown for a pull request comment or a
@@ -109,7 +109,7 @@ jobs:
         with:
           node-version: 22
       # Pin a release you have reviewed.
-      - run: npm install --global github:mihaiiova/toad#v0.7.0
+      - run: npm install --global github:mihaiiova/mighty-tester#v0.7.0
       - id: toad
         run: echo "version=$(toad --version)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4

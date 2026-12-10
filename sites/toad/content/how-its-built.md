@@ -23,7 +23,7 @@ lead ─────────────────── plans scenarios, 
 ```
 
 - **`agent/`** is the testing agent, generated with Pi Forge (the former
-  name of [Faur]({{< link faur >}})). Toad's current agent still pins Pi Forge
+  name of [Faur]({{< link faur >}})). Mighty Tester's current agent still pins Pi Forge
   v0.29.1; it has not yet migrated to Faur v0.32.0. A **lead** plans the request into scenarios and hands each to a
   specialist: a **web-tester** that drives Chromium through the
   [Playwright MCP](https://github.com/microsoft/playwright-mcp), or a
@@ -46,7 +46,7 @@ copy of the agent with those models applied, so the shared agent never
 changes under a run in progress.
 
 Each project run keeps its Pi sessions in its folder. That is where the run's
-cost comes from: Toad adds up the price Pi records for every reply of the
+cost comes from: Mighty Tester adds up the price Pi records for every reply of the
 lead and each tester, which is also how `toad run --max-cost` knows when to
 stop.
 
@@ -56,7 +56,7 @@ The lead never tests anything itself, and it is told to report only what the
 testers observed: never to invent, soften or repair a result, and to keep
 every receipt path exactly as given. A scenario that could not be run is
 reported as `ERROR` with the reason, not as `FAIL`. The report starts with a
-`Results:` block, one line per scenario by its exact name; Toad reads it, and
+`Results:` block, one line per scenario by its exact name; Mighty Tester reads it, and
 a scenario missing from it counts as `ERROR`.
 
 ## How CLI and API tests run
@@ -76,7 +76,7 @@ its home are writable. A failed preparation is an infrastructure error.
 Nothing ever runs on the host instead, unless you ask for it with
 `--sandbox none`.
 
-When a handoff has setup commands, Toad runs them once in a prepared
+When a handoff has setup commands, Mighty Tester runs them once in a prepared
 workspace, and every scenario's workspace starts as a copy of it, installs
 included.
 

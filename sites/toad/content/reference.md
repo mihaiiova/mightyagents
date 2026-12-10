@@ -2,14 +2,14 @@
 title: Reference
 group: Reference
 weight: 70
-lead: Commands, MCP tools, the handoff and suite formats, where Toad keeps things, and the settings you can change.
+lead: Commands, MCP tools, the handoff and suite formats, where Mighty Tester keeps things, and the settings you can change.
 ---
 
 ## Commands
 
 | Command | |
 |---|---|
-| `toad setup` | Prepare or repair everything Toad needs. Flags: `--yes`, `--no-register`, `--skip-browser`, `--skip-image`, `--force`, `--model`, `--lead-model`, `--tester-model` |
+| `toad setup` | Prepare or repair everything Mighty Tester needs. Flags: `--yes`, `--no-register`, `--skip-browser`, `--skip-image`, `--force`, `--model`, `--lead-model`, `--tester-model` |
 | `toad doctor` | Check the agent, model key, browser, CLI sandbox and coding agents |
 | `toad update` | Install the latest version from GitHub and prepare it |
 | `toad run` | Run the project's saved suites, e.g. in CI. Flags: `--project`, `--suite`, `--tag`, `--max-scenarios`, `--url`, `--workdir`, `--retries`, `--timeout`, `--model`, `--lead-model`, `--tester-model`, `--env`, `--sandbox`, `--max-cost`, `--allow-writes`, `--junit`, `--summary`, `--json`. See [Run on every deploy](/run-on-every-deploy/) |
@@ -68,7 +68,7 @@ For `"kind": "api"`, the target is:
 
 Only `url` is required for API tests; `workdir` defaults to the project and
 `spec` is relative to it. CLI and API `image` is optional. Fields left out of `target`, and the timeout, come from
-`toad.yaml`; the handoff wins where both are set. Without scenarios, Toad
+`toad.yaml`; the handoff wins where both are set. Without scenarios, Mighty Tester
 derives them from the goal.
 
 For CLI and API handoffs, `target.setup` (at most 20 commands) runs once in
@@ -112,7 +112,7 @@ handoff's fields at the top level, plus `tags` and `writes`:
 
 ## Where things live
 
-Toad is installed once; everything about a project stays in that project.
+Mighty Tester is installed once; everything about a project stays in that project.
 
 | Where | What |
 |---|---|
@@ -132,12 +132,12 @@ Environment variables, set where the MCP server is registered:
 | Variable | Default | |
 |---|---|---|
 | Provider API key, e.g. `DEEPSEEK_API_KEY` | the saved key | The provider key; overrides the one `toad setup` saved |
-| `TOAD_MAX_CONCURRENT_RUNS` | `2` | Runs at once across every Toad server on the machine; further calls wait |
+| `TOAD_MAX_CONCURRENT_RUNS` | `2` | Runs at once across every Mighty Tester server on the machine; further calls wait |
 | `TOAD_CLI_SANDBOX` | `auto` | `container`, `bwrap`, `none` (no isolation; only when set), or `auto` (a running container runtime, else Bubblewrap) |
 | `TOAD_CONTAINER_RUNTIME` | first that answers | `docker` or `podman` |
 | `TOAD_CLI_IMAGE` | `node:22-bookworm` | Image for CLI tests when the project does not set one |
 | `TOAD_COMMAND_TIMEOUT_S` | `120` | Time limit for each CLI command |
 | `TOAD_SETUP_TIMEOUT_S` | `900` | Time limit for each setup command |
 | `TOAD_SCENARIO_TTL_DAYS` | `7` | When unused CLI workspaces are removed; `0` keeps them |
-| `TOAD_CONFIG_DIR`, `TOAD_DATA_DIR`, `TOAD_CACHE_DIR`, `TOAD_RUNTIME_DIR` | see above | Move Toad's per-user folders |
+| `TOAD_CONFIG_DIR`, `TOAD_DATA_DIR`, `TOAD_CACHE_DIR`, `TOAD_RUNTIME_DIR` | see above | Move Mighty Tester's per-user folders |
 | `TOAD_AGENT_DIR` | the prepared agent | Use an agent somewhere else |

@@ -1,18 +1,18 @@
 ---
-title: Toad
-nav: What is Toad?
-lead: A testing agent for the web apps, command-line programs and HTTP APIs you build. You say what should work, in plain words. Toad tests it and comes back with a verdict and the receipts to prove it.
+title: Mighty Tester
+nav: What is Mighty Tester?
+lead: A testing agent for the web apps, command-line programs and HTTP APIs you build. You say what should work, in plain words. Mighty Tester tests it and comes back with a verdict and the receipts to prove it.
 ---
 
-Toad is built to be called by your coding agent: Claude Code, Pi, Codex,
-Cursor or any MCP client. The agent hands Toad a test, Toad runs it
+Mighty Tester is built to be called by your coding agent: Claude Code, Pi, Codex,
+Cursor or any MCP client. The agent hands Mighty Tester a test, Mighty Tester runs it
 independently, and the agent gets back **evidence instead of its own opinion
 of its work**. Tests worth keeping are saved as suites in your project, and
 [`toad run`](/run-on-every-deploy/) runs them again without a coding agent:
 before a release, or in CI on every deploy.
 
 ```sh
-npm install -g github:mihaiiova/toad && toad setup
+npm install -g github:mihaiiova/mighty-tester && toad setup
 ```
 
 ## What you get back
@@ -42,7 +42,7 @@ it in the [run viewer](/viewer/).
 1. You ask your coding agent, in plain words, to test something.
 2. The agent writes a **handoff**: the target, the goal, and scenarios with
    expected outcomes. Secrets go in by name only, never by value.
-3. Toad's **lead** agent splits the handoff into scenarios and gives each to a
+3. Mighty Tester's **lead** agent splits the handoff into scenarios and gives each to a
    specialist: a **web-tester** that drives the browser, a **cli-tester**
    that runs commands, or an **api-tester** that sends HTTP requests.
 4. The testers report only what they observed. The lead writes the report,
@@ -55,14 +55,14 @@ More detail is in [How it's built](/how-its-built/).
 
 ## Built with Pi Forge
 
-Toad's current testing agent was designed and generated with Pi Forge, the
+Mighty Tester's current testing agent was designed and generated with Pi Forge, the
 former name of [Faur]({{< link faur >}}), and still pins Pi Forge v0.29.1.
 It has not yet been regenerated with Faur v0.32.0. New projects made by Faur
-run on Pi and do not pin Faur. Toad also tests Faur.
+run on Pi and do not pin Faur. Mighty Tester also tests Faur.
 
 ## Next
 
-- [Install Toad](/install/), about five minutes.
+- [Install Mighty Tester](/install/), about five minutes.
 - [Connect your coding agent](/connect/).
 - [Test your first project](/test-a-project/).
 - [Run tests on every deploy](/run-on-every-deploy/).

@@ -11,7 +11,7 @@ agent listed there: [toad.mightyagents.dev](https://toad.mightyagents.dev) and
 ```
 themes/mighty/   the shared look: layouts, partials, one stylesheet
 sites/www/       mightyagents.dev; the agents shown come from data/agents.yaml
-sites/toad/      toad.mightyagents.dev, the Toad docs
+sites/toad/      toad.mightyagents.dev, the Mighty Tester docs
 sites/faur/      faur.mightyagents.dev, the Faur docs
 ```
 

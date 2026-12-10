@@ -2,7 +2,7 @@
 title: Install
 group: Getting started
 weight: 10
-lead: One command installs Toad, and one more sets everything up. You can run setup again at any time.
+lead: One command installs Mighty Tester, and one more sets everything up. You can run setup again at any time.
 ---
 
 ## Requirements
@@ -16,23 +16,23 @@ lead: One command installs Toad, and one more sets everything up. You can run se
 On Linux without Docker or Podman, CLI tests can use
 [Bubblewrap](https://github.com/containers/bubblewrap) 0.8 or later instead.
 
-> **Windows:** Toad's code is written to run there, but it is not verified
+> **Windows:** Mighty Tester's code is written to run there, but it is not verified
 > yet, and the Pi Forge workflow runner it builds on has not been tested on
 > Windows. Use WSL until a release says otherwise.
 
 ## Install
 
 ```sh
-npm install -g github:mihaiiova/toad
+npm install -g github:mihaiiova/mighty-tester
 toad setup
 ```
 
-Toad installs straight from GitHub for now; it is not on npm yet. Add a
+Mighty Tester installs straight from GitHub for now; it is not on npm yet. Add a
 release tag such as `#v0.7.0`, or a commit, to the package name to install
 that version instead of `main`:
 
 ```sh
-npm install -g github:mihaiiova/toad#v0.7.0
+npm install -g github:mihaiiova/mighty-tester#v0.7.0
 ```
 
 In CI there is no setup step: [`toad run`](/run-on-every-deploy/#in-ci)
@@ -51,7 +51,7 @@ prepares the agent and the browser on first use.
    image (`node:22-bookworm`, about 1 GB; otherwise it downloads on the first
    CLI test).
 5. Finds Claude Code, Codex and Pi on your machine and offers to register
-   Toad with each.
+   Mighty Tester with each.
 
 `toad setup --yes` keeps the current models, or defaults both to DeepSeek's
 `deepseek-flash` on a new install, and takes keys from provider environment
